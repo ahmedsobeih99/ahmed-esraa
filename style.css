@@ -1,0 +1,103 @@
+:root{
+--font-head:"Amiri","Noto Naskh Arabic","Traditional Arabic","Geeza Pro","Times New Roman",serif;
+--font-body:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",Arial,sans-serif;
+}
+/* ذهبي شامبانيا وعاج */
+html[data-theme=gold]{--gold:#b8924a;--accent:#8a6d3b;--bg:#fdfaf4;--ink:#3a3026;--card:#fffdf8;--line:#ecdfc3;--soft:#7d6c56;--field:#ffffff;--hero1:#fbf0d9;--hero2:#fdfaf4;--btntx:#ffffff;--art-fill:#fffdf6;--shine:#f6e7bd;--petal:#c9a75f;--shadow:0 14px 34px rgba(122,90,40,.13)}
+/* وردي روز */
+html[data-theme=blush]{--gold:#c2738a;--accent:#a3556e;--bg:#fdf6f5;--ink:#4a3038;--card:#fffafb;--line:#f3d7db;--soft:#9a747e;--field:#ffffff;--hero1:#fbe4e7;--hero2:#fdf6f5;--btntx:#ffffff;--art-fill:#fff8f9;--shine:#f6ccd6;--petal:#e0a3b2;--shadow:0 14px 34px rgba(160,90,110,.15)}
+/* عنابي وذهبي */
+html[data-theme=wine]{--gold:#e2be74;--accent:#c9a45f;--bg:#2f0a16;--ink:#fbf1e6;--card:#451020;--line:#5d2233;--soft:#d3b3a6;--field:#3b0e1b;--hero1:#1d050d;--hero2:#2f0a16;--btntx:#2f0a16;--art-fill:#f6e6cf;--shine:#fff2d0;--petal:#e2be74;--shadow:0 14px 34px rgba(0,0,0,.42)}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--ink);text-align:center;line-height:1.85;overflow-x:hidden;position:relative}
+.ex{background:var(--accent);color:var(--btntx);font-size:13px;font-weight:600;padding:6px;position:relative;z-index:5}
+.hero{position:relative;overflow:hidden;padding:0 20px 46px;background:linear-gradient(180deg,var(--hero1),var(--hero2) 74%);border-bottom:1px solid var(--line)}
+.hero-inner{position:relative;z-index:2}
+/* إكليل الزهور والحمام في أعلى الدعوة */
+.art-canopy{display:block;width:100%;max-width:700px;height:auto;margin:0 auto 0;color:var(--gold)}
+.cn-rose{fill:currentColor}
+.cn-leaf{fill:currentColor;fill-opacity:.22}
+.cn-leaf .rl{fill:none;stroke:currentColor;stroke-width:.9;stroke-linecap:round;stroke-opacity:.8}
+.cn-dove{fill:var(--art-fill);stroke:currentColor;stroke-width:1.05;stroke-linejoin:round}
+.cn-dove .dl{fill:none;stroke:currentColor;stroke-width:1.05}
+.cn-dove .de{fill:currentColor;stroke:none}
+.cn-dove .bk{fill:currentColor;stroke:none}
+.df{fill:var(--art-fill)}
+.df-g{fill:currentColor}
+/* رسم كل ثيم */
+.hero-art{display:flex;justify-content:center;margin:2px 0 6px}
+.art{color:var(--gold);display:none}
+.art-gold{width:150px;height:150px}
+.art-blush{width:172px;height:172px}
+.art-wine{width:156px;height:156px}
+html[data-theme=gold] .art-gold,html[data-theme=blush] .art-blush,html[data-theme=wine] .art-wine{display:block}
+.sm{margin:2px 0;color:var(--soft);font-size:16px}
+h1{font-family:var(--font-head);font-size:52px;color:var(--gold);margin:14px 0 2px;font-weight:700;line-height:1.45}
+h1 .amp{display:block;font-style:normal;font-size:27px;color:var(--gold);opacity:.78;margin:0 0 2px}
+.nm{display:inline-block;padding:0 2px}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.nm{background-image:linear-gradient(100deg,var(--gold) 0 40%,var(--shine) 47%,#fff 50%,var(--shine) 53%,var(--gold) 60% 100%);background-size:300% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:sheen 8s linear infinite}
+}
+@keyframes sheen{0%{background-position:130% 0}48%,100%{background-position:-30% 0}}
+.flourish{display:block;width:250px;max-width:74vw;height:auto;margin:6px auto 0;color:var(--gold);opacity:.92}
+.flourish.small{width:170px;opacity:.55;margin:0 auto 10px}
+.date{font-size:19px;margin:6px 0 22px;font-weight:600}
+.cd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:16px;min-width:74px;padding:10px 6px;box-shadow:var(--shadow)}
+.cd b{display:block;font-size:27px;color:var(--gold);font-family:var(--font-head)}
+.cd span{font-size:13px;color:var(--soft)}
+.wrap{max-width:600px;margin:auto;padding:0 16px}
+section{padding:26px 0}
+h2{font-family:var(--font-head);color:var(--gold);font-size:29px;margin:0 0 16px;display:flex;align-items:center;justify-content:center;gap:12px}
+h2:before,h2:after{content:"";height:1px;width:46px;background:linear-gradient(to left,var(--gold),transparent)}
+h2:after{background:linear-gradient(to right,var(--gold),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px;box-shadow:var(--shadow)}
+.big{font-size:21px;font-weight:700;margin:0}
+.btn{display:inline-block;background:var(--gold);color:var(--btntx);border:0;border-radius:999px;padding:12px 28px;font-size:17px;font-weight:700;text-decoration:none;font-family:inherit;margin-top:14px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--field);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:var(--soft)}
+.choice{display:flex;gap:8px;margin:6px 0}.choice label{flex:1}.choice input{display:none}
+.choice span{display:block;padding:12px 4px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);cursor:pointer}
+.choice input:checked+span{background:var(--gold);color:var(--btntx);border-color:var(--gold)}
+.st{min-height:24px;color:#3d7a4a}
+html[data-theme=wine] .st{color:#9fe0ad}
+#w:empty:before{content:"لسه مفيش أمنيات.. كونوا أول المهنئين";color:var(--soft);font-size:14px}
+.wi{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;text-align:right}
+.wi b{color:var(--gold)}
+footer{padding:30px 20px 36px;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+footer p{margin:0}
+.btn[hidden]{display:none}
+/* حركة الظهور اللطيفة */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+/* ورق ورد وكونفيتي نازل بهدوء */
+.petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.petals i{position:absolute;top:-8vh;display:block;opacity:0;will-change:transform,opacity;animation:fall linear infinite}
+.petals i svg{display:block;width:100%;height:auto;fill:currentColor}
+@keyframes fall{
+0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}
+10%{opacity:.85}
+50%{transform:translate3d(var(--dx,16px),54vh,0) rotate(200deg)}
+90%{opacity:.75}
+100%{transform:translate3d(calc(var(--dx,16px) * -1),114vh,0) rotate(400deg);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+.reveal{opacity:1;transform:none;transition:none}
+.petals{display:none}
+.nm{animation:none}
+}
+@media(max-width:480px){
+h1{font-size:42px}
+.art-gold{width:126px;height:126px}.art-blush{width:146px;height:146px}.art-wine{width:132px;height:132px}
+.card{padding:20px 14px}
+}
+@media(max-width:400px){
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd div{min-width:0;padding:9px 3px}
+.cd b{font-size:23px}
+.cd span{font-size:12px}
+}
+@media(max-width:380px){h1{font-size:36px}}
+
+[hidden]{display:none!important}
