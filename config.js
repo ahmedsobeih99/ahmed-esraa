@@ -1,18 +1,18 @@
 // بيانات الدعوة - اتعملت من المحرر
 window.INVITE = {
   groom: "أحمد", bride: "اسراء",
-  isExample: false,
-  theme: "gold",
+  isExample: true,
+  theme: "blush",
   introLine1: "بسم الله الرحمن الرحيم",
   introLine2: "يتشرف أهل العروسين بدعوتكم لحضور حفل زفاف",
   eventISO: "2027-08-09T19:00:00",
   dateText: "الاثنين ٩ أغسطس ٢٠٢٧ • ٧:٠٠ مساءً",
   venue: "قاعة ضى القمر", address: "الشموت بنها القليوبيه",
-  mapUrl: "https://maps.google.com/?q=New+Cairo",
+  mapUrl: "شارع ضئ القمر، الشموت، بنها، محافظة القليوبية 6482515",
   titles: { venue:"مكان الحفل", rsvp:"تأكيد الحضور", wishes:"أمنيات الأحبة", photos:"صور الفرح" },
   buttons: { map:"افتح الموقع على الخريطة", submit:"إرسال", photos:"ارفع صورك" },
   texts: {
-    example: "نموذج تجريبي • الأسماء والبيانات أمثلة",
+    example: "الفرح بيكم احلى",
     amp: "&",
     pageTitle: "",
     namePh: "اسمك",
@@ -37,8 +37,8 @@ window.INVITE = {
   whatsapp: "201101103341",
   photoAlbumUrl: "https://drive.google.com/",
   photosOpenISO: "2027-08-09T22:00:00",
-  colors: { gold:"#b8924a", bg:"#fbf6ee", ink:"#3b2f2f" },
+  colors: { gold:"#c2738a", bg:"#fdf6f5", ink:"#4a3038" },
   font: "modern",
   footerText: "دعوة زفاف رقمية",
-  wishes: []
+  wishes: [{"n":"","t":""}]
 };
