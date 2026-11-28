@@ -6,10 +6,12 @@ window.INVITE = {
   introLine1: "بسم الله الرحمن الرحيم",
   introLine2: "يتشرف أهل العروسين بدعوتكم لحضور حفل زفاف",
   eventISO: "2027-08-09T19:00:00",
+  durationHours: 5,
   dateText: "الاثنين ٩ أغسطس ٢٠٢٧ • ٧:٠٠ مساءً",
   venue: "قاعة ضى القمر", address: "الشموت بنها القليوبيه",
   mapUrl: "شارع ضئ القمر، الشموت، بنها، محافظة القليوبية 6482515",
-  titles: { venue:"مكان الحفل", rsvp:"تأكيد الحضور", wishes:"أمنيات الأحبة", photos:"صور الفرح" },
+  inviteUrl: "https://ahmedsobeih99.github.io/ahmed-esraa/",
+  titles: { venue:"مكان الحفل", rsvp:"تأكيد الحضور", wishes:"أمنيات الأحبة", photos:"صور الفرح", timeline:"برنامج الحفل", gallery:"لحظاتنا" },
   buttons: { map:"افتح الموقع على الخريطة", submit:"إرسال", photos:"ارفع صورك" },
   texts: {
     example: "الفرح بيكم احلى",
@@ -31,7 +33,15 @@ window.INVITE = {
     waCount: "العدد",
     waWish: "أمنيتي",
     albumWait: "هنفتح الألبوم بعد الحفل علشان تشاركونا لقطاتكم.",
-    albumOpen: "شاركونا صور الفرح في الألبوم"
+    albumOpen: "شاركونا صور الفرح في الألبوم",
+    musicOn: "🔊 الموسيقى",
+    musicOff: "🔇 الموسيقى",
+    greet: "أهلاً بيك يا {عراقى} ❤",
+    calApple: "ضيف الفرح لتقويمك",
+    calGoogle: "Google Calendar",
+    calDesc: "دعوة زفاف",
+    share: "شارك الدعوة",
+    shareText: "دعوة زفاف {groom} و{bride}"
   },
   formEndpoint: "",
   whatsapp: "201101103341",
@@ -40,5 +50,8 @@ window.INVITE = {
   colors: { gold:"#c2738a", bg:"#fdf6f5", ink:"#4a3038" },
   font: "modern",
   footerText: "دعوة زفاف رقمية",
+  timeline: [],
+  gallery: [],
+  musicFile: "",
   wishes: [{"n":"","t":""}]
 };
