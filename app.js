@@ -85,6 +85,52 @@ $("f").onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),o=O
 const w=(o.wish||"").trim();if(w){mine.unshift({n:o.name,t:w});try{localStorage.setItem("wishes",JSON.stringify(mine))}catch(_){}wall()}
 if(C.formEndpoint){try{const r=await fetch(C.formEndpoint,{method:"POST",body:fd,headers:{Accept:"application/json"}});
 $("st").textContent=r.ok?X.sent:X.err;if(r.ok)e.target.reset()}catch(_){$("st").textContent=X.err}}
-else{const m=`${o.rsvp==="جاي"?X.waYes:X.waNo} - ${o.name} - ${X.waCount}: ${o.count}${w?"\n"+X.waWish+": "+w:""}`;
+else{const yes=o.rsvp==="جاي";const m=`${yes?"✅":"❌"} ${o.name} (${yes?X.waYes:X.waNo}) - ${X.waCount}: ${o.count}${w?"\n"+X.waWish+": "+w:""}`;
 location.href=`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(m)}`}};
+
+/* ===== v5: ميزات إضافية ===== */
+const Y=Object.assign({greet:"أهلاً بيك يا {name} ❤",calApple:"ضيف الفرح لتقويمك",calGoogle:"Google Calendar",share:"شارك الدعوة",shareText:"دعوة زفاف {groom} و{bride}",musicOn:"🔊 الموسيقى",musicOff:"🔇 الموسيقى",calDesc:"دعوة زفاف"},C.texts||{});
+const T2=Object.assign({timeline:"برنامج الحفل",gallery:"لحظاتنا"},C.titles||{});
+function fill(s){return String(s||"").replace("{name}",guest).replace("{groom}",C.groom||"").replace("{bride}",C.bride||"")}
+/* اسم الضيف من اللينك ?name= */
+let guest="";try{guest=(new URLSearchParams(location.search).get("name")||"").trim().slice(0,60)}catch(_){}
+if(!guest&&window.PREVIEW_NAME)guest=String(window.PREVIEW_NAME).trim().slice(0,60);
+if(guest){$("greet").textContent=Y.greet.replace("{name}",guest);$("greet").hidden=false;$("fn").value=guest}
+/* البرنامج */
+const TL=(C.timeline||[]).filter(x=>x&&(x.t||x.n));
+if(TL.length){$("tT").textContent=T2.timeline;$("tl").innerHTML=TL.map(x=>`<li><b>${esc(x.t||"")}</b><span>${esc(x.n||"")}</span></li>`).join("");$("sT").hidden=false}
+/* معرض الصور */
+const GL=(C.gallery||[]).filter(Boolean);
+if(GL.length){$("tG").textContent=T2.gallery;const gb=$("gal");GL.forEach(src=>{const im=document.createElement("img");im.src=src;im.alt="";im.loading="lazy";im.onclick=()=>{$("lbi").src=src;$("lb").hidden=false};gb.appendChild(im)});$("sG").hidden=false}
+$("lb").onclick=()=>{$("lb").hidden=true};
+/* إضافة للتقويم */
+function p2(n){return String(n).padStart(2,"0")}
+function stamp(d){return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"T"+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds())}
+const evStart=C.eventISO?new Date(C.eventISO):null;
+if(evStart&&!isNaN(evStart)){
+const hrs=Number(C.durationHours)>0?Number(C.durationHours):5;
+const evEnd=new Date(evStart.getTime()+hrs*3600000);
+const title=fill(Y.shareText),loc=[C.venue,C.address].filter(Boolean).join(" - ");
+$("cal").textContent=Y.calApple;$("cal").hidden=false;
+$("cal").onclick=e=>{e.preventDefault();
+const u=new Date(),utc=u.getUTCFullYear()+p2(u.getUTCMonth()+1)+p2(u.getUTCDate())+"T"+p2(u.getUTCHours())+p2(u.getUTCMinutes())+p2(u.getUTCSeconds())+"Z";
+const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//wedding invitation//AR","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+stamp(evStart)+"-"+Math.random().toString(36).slice(2)+"@invite","DTSTAMP:"+utc,"DTSTART:"+stamp(evStart),"DTEND:"+stamp(evEnd),"SUMMARY:"+title.replace(/[\r\n,;]/g," "),"LOCATION:"+loc.replace(/[\r\n,;]/g," "),"DESCRIPTION:"+String(Y.calDesc).replace(/[\r\n,;]/g," ")+(C.mapUrl?" "+C.mapUrl:""),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));a.download="wedding.ics";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)};
+$("gcal").textContent=Y.calGoogle;$("gcal").hidden=false;
+$("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+stamp(evStart)+"/"+stamp(evEnd)+"&ctz=Africa%2FCairo&location="+encodeURIComponent(loc)+"&details="+encodeURIComponent(Y.calDesc+(C.mapUrl?"\n"+C.mapUrl:""));
+}
+/* زرار المشاركة */
+$("shr").textContent=Y.share;$("shr").hidden=false;
+$("shr").onclick=async()=>{
+let url=C.inviteUrl||(location.origin+location.pathname);
+const text=fill(Y.shareText);
+if(navigator.share){try{await navigator.share({title:text,text:text,url:url});return}catch(e){if(e&&e.name==="AbortError")return}}
+location.href="https://wa.me/?text="+encodeURIComponent(text+"\n"+url)};
+/* الموسيقى */
+if(C.musicFile){const au=$("au"),mu=$("mu");au.src=C.musicFile;au.volume=.45;mu.hidden=false;
+const lab=()=>{mu.textContent=au.paused?Y.musicOff:Y.musicOn};lab();
+au.addEventListener("play",lab);au.addEventListener("pause",lab);
+let started=false;const first=()=>{if(started)return;started=true;au.play().catch(()=>{started=false})};
+["pointerdown","touchend","keydown"].forEach(ev=>document.addEventListener(ev,function f(e){if(e.target===mu)return;first();document.removeEventListener(ev,f)},{passive:true}));
+mu.onclick=()=>{started=true;if(au.paused)au.play().catch(()=>{});else au.pause()}}
 })();
